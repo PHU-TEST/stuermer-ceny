@@ -79,6 +79,14 @@ def main():
     if os.path.exists(wybrane_plik):
         with open(wybrane_plik, encoding="utf-8") as f:
             wybrane = {l.split("#")[0].strip() for l in f if l.split("#")[0].strip()}
+    # wybrane_de.txt: wyjątki (decyzja Pawła 24.12.2026) - towar wystawiany ze stanem z magazynu
+    # w Niemczech (pusta kategoria lub elektrody otulone); stan = Polska + Niemcy
+    de_plik = os.path.join(ROOT, "wybrane_de.txt")
+    wybrane_de = set()
+    if os.path.exists(de_plik):
+        with open(de_plik, encoding="utf-8") as f:
+            wybrane_de = {l.split("#")[0].strip() for l in f if l.split("#")[0].strip()}
+    wybrane |= wybrane_de
 
     os.makedirs(os.path.join(ROOT, "wynik"), exist_ok=True)
     katalog = open(os.path.join(ROOT, "wynik", "katalog.csv"), "w", newline="", encoding="utf-8")
@@ -93,7 +101,7 @@ def main():
                      p["stan_pl"], p["stan_de"], len(p["zdjecia"])])
         if p["sku"] in wybrane:
             szczegoly[p["sku"]] = {k: p[k] for k in ("id", "nazwa", "katalog_brutto", "katalog_netto",
-                                                    "promo_brutto", "stan_pl", "zdjecia", "cechy")}
+                                                    "promo_brutto", "stan_pl", "stan_de", "zdjecia", "cechy")}
             if p["katalog_brutto"] > 0:
                 oferty.append(p)
     katalog.close()
@@ -101,8 +109,9 @@ def main():
     with open(os.path.join(ROOT, "wynik", "ceny-stany.xml"), "w", encoding="utf-8") as f:
         f.write('<?xml version="1.0" encoding="UTF-8"?>\n<offers version="1">\n')
         for p in oferty:
+            stan = p["stan_pl"] + (p["stan_de"] if p["sku"] in wybrane_de else 0)
             f.write(f'<o id="{escape(p["sku"])}" price="{p["katalog_brutto"]:.2f}" '
-                    f'stock="{p["stan_pl"]}" avail="{1 if p["stan_pl"] > 0 else 14}">'
+                    f'stock="{stan}" avail="{1 if stan > 0 else 14}">'
                     f'<name><![CDATA[{p["nazwa"]}]]></name>'
                     f'<attrs><a name="Producent"><![CDATA[{p["cechy"].get("Marka", "")}]]></a>'
                     f'<a name="Kod_producenta"><![CDATA[{p["sku"]}]]></a></attrs></o>\n')
