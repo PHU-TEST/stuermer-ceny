@@ -36,3 +36,17 @@
 1692005 # Szlifierka do elektrod wolfr. EG 5 
 1800005 # SRF WallMaster filtr dymu 
 1542120 # Obrotnik rolkowy RBD 1200 
+# Agregaty Unicraft (24.12.2026)
+6707235
+6706112
+6707121
+6706400
+6707265
+6707186
+6706030
+6706060
+6706090
+6706093
+6706105
+6731080
+6740141
