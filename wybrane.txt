@@ -1,0 +1,38 @@
+# SKU produktów Stürmera wystawionych w sklepie (po jednym w linii)
+1651000  # VarioProtect XL-W TC, p-1053
+1089017 # EASY-MIG 161i przenośny inwertor 
+1071181 # EASY-MIG 181 Multi (MIG/TIG/MMA) 
+1071201 # CRAFT-MIG 201 LCD P Synergic 
+1072201 # CRAFT-MIG 201P Pulse 
+1071254 # SYN-MIG 253-4 Synergic 
+1072253 # CRAFT-MIG 253 Pulse 
+1071323 # SYN-MIG 323-4 Synergic 
+1071403 # SYN-MIG 403-4 W Synergic 
+1072353 # SYN-MIG 353-4 W Pulse 
+1080635 # PRO-MIG.ARC 351 Synergic 
+1073016 # EASY-STICK 161 
+1073161 # CRAFT-STICK 161 
+1073201 # CRAFT-STICK 201P 
+1087016 # EASY-STICK 171 
+1074020 # EASY-TIG 201 DC PULSE 
+1074201 # CRAFT-TIG 201 DC P PULSE 
+1074202 # CRAFT-TIG 201 AC/DC P PULSE 
+1075042 # CRAFT-CUT 41P 
+1075123 # CRAFT-CUT 123 CNC 
+1653991 # VarioProtect M-W-2 
+1654025 # VarioProtect XXL-W-2 TC 
+1654060 # VarioProtect PANORAMA-W S-TC 
+1654070 # VarioProtect PANORAMA-W R-TC 
+1654100 # VarioProtect XXL-W F-TC 
+1654110 # VarioProtect PANORAMA-W-2 TC 
+1654056 # VarioProtect XXL-W TC AIR (nawiew) 
+1654040 # VarioProtect PANORAMA-W DIGITAL TC 
+1654055 # VarioProtect XXL-W TC AIR TH3 
+1616300 # Fartuch spawalniczy 100×60 
+1616400 # Rękawy spawalnicze 48 cm 
+1541220 # Pozycjoner SDT 220 WM 
+1541350 # Pozycjoner SDT 350 WM 
+1692004 # Szlifierka do elektrod wolfr. EG 4 
+1692005 # Szlifierka do elektrod wolfr. EG 5 
+1800005 # SRF WallMaster filtr dymu 
+1542120 # Obrotnik rolkowy RBD 1200 

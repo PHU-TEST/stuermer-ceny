@@ -1,0 +1,28 @@
+name: Ceny i stany Stürmer
+on:
+  schedule:
+    - cron: "45 5 * * *"   # codziennie ok. 6:45 czasu polskiego
+  workflow_dispatch: {}
+permissions:
+  contents: write
+jobs:
+  ceny:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - run: python filtr_feedu.py
+        env:
+          STUERMER_API_KEY: ${{ secrets.STUERMER_API_KEY }}
+      - name: Zapisz tylko plik z cenami i stanami
+        run: |
+          rm -f wynik/katalog.csv wynik/szczegoly.json
+          git config user.name "feed-bot"
+          git config user.email "feed-bot@users.noreply.github.com"
+          git add wynik/ceny-stany.xml
+          git diff --cached --quiet || git commit -m "Ceny i stany $(date +%F)"
+          git push
