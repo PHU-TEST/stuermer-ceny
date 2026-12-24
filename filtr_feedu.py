@@ -54,6 +54,7 @@ def czytaj():
             "promo_brutto": liczba(el.findtext("prices/catalog_promo_gross")),
             "stan_pl": 0,
             "stan_de": 0,
+            "stan_salon": 0,
             "zdjecia": [i.text.strip() for i in el.findall("images/image") if i.text],
             "cechy": {},
         }
@@ -63,6 +64,8 @@ def czytaj():
                 p["stan_pl"] += q
             elif w.findtext("id") == "9":
                 p["stan_de"] += q
+            elif w.findtext("id") == "3":
+                p["stan_salon"] += q
         for c in el.findall("features/item"):
             n = (c.findtext("name") or "").strip()
             if n:
@@ -87,6 +90,13 @@ def main():
         with open(de_plik, encoding="utf-8") as f:
             wybrane_de = {l.split("#")[0].strip() for l in f if l.split("#")[0].strip()}
     wybrane |= wybrane_de
+    # wybrane_salon.txt: pojedyncze egzemplarze z salonu pokazowego Stürmera (decyzja Pawła 24.12.2026)
+    salon_plik = os.path.join(ROOT, "wybrane_salon.txt")
+    wybrane_salon = set()
+    if os.path.exists(salon_plik):
+        with open(salon_plik, encoding="utf-8") as f:
+            wybrane_salon = {l.split("#")[0].strip() for l in f if l.split("#")[0].strip()}
+    wybrane |= wybrane_salon
 
     os.makedirs(os.path.join(ROOT, "wynik"), exist_ok=True)
     katalog = open(os.path.join(ROOT, "wynik", "katalog.csv"), "w", newline="", encoding="utf-8")
@@ -101,7 +111,7 @@ def main():
                      p["stan_pl"], p["stan_de"], len(p["zdjecia"])])
         if p["sku"] in wybrane:
             szczegoly[p["sku"]] = {k: p[k] for k in ("id", "nazwa", "katalog_brutto", "katalog_netto",
-                                                    "promo_brutto", "stan_pl", "stan_de", "zdjecia", "cechy")}
+                                                    "promo_brutto", "stan_pl", "stan_de", "stan_salon", "zdjecia", "cechy")}
             if p["katalog_brutto"] > 0:
                 oferty.append(p)
     katalog.close()
@@ -109,7 +119,8 @@ def main():
     with open(os.path.join(ROOT, "wynik", "ceny-stany.xml"), "w", encoding="utf-8") as f:
         f.write('<?xml version="1.0" encoding="UTF-8"?>\n<offers version="1">\n')
         for p in oferty:
-            stan = p["stan_pl"] + (p["stan_de"] if p["sku"] in wybrane_de else 0)
+            stan = p["stan_pl"] + (p["stan_de"] if p["sku"] in wybrane_de else 0) \
+                + (p["stan_salon"] if p["sku"] in wybrane_salon else 0)
             f.write(f'<o id="{escape(p["sku"])}" price="{p["katalog_brutto"]:.2f}" '
                     f'stock="{stan}" avail="{1 if stan > 0 else 14}">'
                     f'<name><![CDATA[{p["nazwa"]}]]></name>'
